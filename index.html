@@ -142,6 +142,19 @@
       overflow: hidden;
     }
     .hero-copy { position: relative; z-index: 8; padding: 70px 0 90px; }
+    .hero-copy > * {
+      opacity: 0;
+      animation: heroRise .8s cubic-bezier(.2,.7,.2,1) forwards;
+    }
+    .hero-copy > :nth-child(1) { animation-delay: .65s; }
+    .hero-copy > :nth-child(2) { animation-delay: .82s; }
+    .hero-copy > :nth-child(3) { animation-delay: 1s; }
+    .hero-copy > :nth-child(4) { animation-delay: 1.15s; }
+    .hero-copy > :nth-child(5) { animation-delay: 1.3s; }
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .eyebrow {
       display: flex;
       align-items: center;
@@ -205,6 +218,19 @@
       height: 92%;
       z-index: 3;
     }
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      right: 12%;
+      bottom: 7%;
+      width: min(74%, 520px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(31,78,121,.2);
+      border-radius: 50%;
+      animation: orbit 24s linear infinite;
+    }
+    @keyframes orbit { to { transform: rotate(360deg); } }
     .giant-name {
       position: absolute;
       right: -22px;
@@ -232,7 +258,14 @@
       border: 1px solid rgba(23,23,19,.16);
       box-shadow: 20px 20px 0 rgba(31,78,121,.13);
       overflow: hidden;
+      opacity: 0;
+      animation: portraitIn 1.15s .72s cubic-bezier(.2,.8,.2,1) forwards, portraitFloat 7s 2s ease-in-out infinite;
     }
+    @keyframes portraitIn {
+      from { opacity: 0; transform: translateY(50px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes portraitFloat { 50% { transform: translateY(-8px); } }
     .portrait img {
       width: 100%;
       height: 100%;
@@ -268,7 +301,13 @@
       font-size: 14px;
       text-align: center;
       transform: rotate(9deg);
+      animation: sealIn .7s 1.55s cubic-bezier(.2,.8,.2,1) both, sealFloat 5s 2.25s ease-in-out infinite;
     }
+    @keyframes sealIn {
+      from { opacity: 0; transform: rotate(-15deg) scale(.55); }
+      to { opacity: 1; transform: rotate(9deg) scale(1); }
+    }
+    @keyframes sealFloat { 50% { transform: rotate(5deg) translateY(-8px); } }
 
     .section {
       border-top: 1px solid var(--line);
@@ -339,6 +378,8 @@
     }
     .book.one { background: #1d2b30; transform: rotate(-8deg) translateX(-18%); }
     .book.two { background: #a54a38; transform: rotate(3deg) translateX(12%); }
+    .featured-art:hover .book.one { transform: rotate(-12deg) translate(-22%, -5px); }
+    .featured-art:hover .book.two { transform: rotate(7deg) translate(16%, -12px); }
     .book strong { display: block; margin-top: 50px; font-size: clamp(24px, 3vw, 42px); line-height: 1; }
     .book small { text-transform: uppercase; letter-spacing: .2em; }
 
@@ -358,6 +399,10 @@
       background: rgba(255,255,255,.09);
       transition: .35s ease;
     }
+    .project-card:nth-child(2) { transition-delay: .07s; }
+    .project-card:nth-child(3) { transition-delay: .14s; }
+    .project-card:nth-child(4) { transition-delay: .07s; }
+    .project-card:nth-child(5) { transition-delay: .14s; }
     .project-card:hover { transform: translateY(-8px); background: var(--ink); color: var(--paper); }
     .project-card h3 { margin: 15px 0 8px; font-family: "Bodoni Moda", serif; font-size: 31px; }
     .project-card p { margin: 0; color: rgba(23,23,19,.62); line-height: 1.6; }
@@ -403,6 +448,8 @@
 
     .education-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
     .education-card { min-height: 190px; padding: 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .education-card { transition: background .3s ease, transform .3s ease; }
+    .education-card:hover { background: rgba(31,78,121,.06); transform: translateY(-5px); }
     .education-card strong { display: block; font-family: "Bodoni Moda", serif; font-size: 48px; color: var(--red); }
     .education-card p { margin: 18px 0 0; line-height: 1.5; }
 
@@ -412,29 +459,159 @@
     .bottom-card p { color: rgba(23,23,19,.68); line-height: 1.75; }
 
     .contact {
+      position: relative;
+      isolation: isolate;
       width: 100%;
-      background: var(--ink);
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 10% 12%, rgba(31,78,121,.3), transparent 38%),
+        var(--ink);
       color: var(--paper);
-      padding: 100px max(32px, calc((100% - 1400px) / 2));
+      padding: 130px max(32px, calc((100% - 1400px) / 2)) 70px;
     }
-    .contact-inner { display: grid; grid-template-columns: 1fr auto; align-items: end; }
-    .contact h2 { margin: 0; font-family: "Bodoni Moda", serif; font-size: clamp(64px, 10vw, 150px); line-height: .78; letter-spacing: -.07em; }
+    .contact::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      right: -130px;
+      top: 10%;
+      width: min(52vw, 700px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(243,240,232,.1);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(243,240,232,.025), 0 0 0 110px rgba(243,240,232,.02);
+    }
+    .contact-inner {
+      width: min(1400px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(400px, .82fr);
+      align-items: center;
+      gap: clamp(48px, 8vw, 120px);
+    }
+    .contact-eyebrow, .contact-panel-label, .social-label {
+      margin: 0;
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2em;
+    }
+    .contact-eyebrow { color: #e19a79; display: flex; align-items: center; gap: 12px; }
+    .contact-eyebrow::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+    .contact h2 {
+      margin: 28px 0 20px;
+      font-family: "Bodoni Moda", serif;
+      font-size: clamp(62px, 8vw, 112px);
+      line-height: .86;
+      letter-spacing: -.07em;
+    }
     .contact h2 span { display: block; color: transparent; -webkit-text-stroke: 1px var(--paper); }
-    .contact-links { display: grid; gap: 12px; min-width: 300px; }
-    .contact-links a { text-decoration: none; border-bottom: 1px solid rgba(239,232,220,.18); padding: 10px 0; }
-    .contact-links a:hover { color: #d6a58d; }
+    .contact-intro { max-width: 430px; color: rgba(243,240,232,.72); line-height: 1.8; font-size: 16px; }
+    .contact-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding: 10px 15px;
+      border: 1px solid rgba(243,240,232,.2);
+      border-radius: 999px;
+      color: rgba(243,240,232,.88);
+      font-size: 13px;
+    }
+    .location-dot { width: 8px; height: 8px; background: #e19a79; border-radius: 50%; box-shadow: 0 0 0 4px rgba(225,154,121,.14); }
+    .contact-panel {
+      padding: clamp(26px, 4vw, 42px);
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 12px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 24px 70px rgba(0,0,0,.2);
+    }
+    .contact-panel-label { color: var(--red); margin-bottom: 20px; }
+    .contact-detail {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      margin-top: 10px;
+      border: 1px solid rgba(23,23,19,.12);
+      border-radius: 8px;
+      background: rgba(255,255,255,.64);
+      text-decoration: none;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .contact-detail:hover { transform: translateY(-3px); border-color: rgba(190,74,53,.42); box-shadow: 0 10px 24px rgba(23,23,19,.08); }
+    .contact-icon {
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(190,74,53,.1);
+      color: var(--red);
+      font-family: "Bodoni Moda", serif;
+      font-size: 20px;
+    }
+    .contact-detail-copy { min-width: 0; display: grid; gap: 4px; }
+    .contact-detail-copy small { color: #66665f; font-size: 12px; }
+    .contact-detail-copy strong { font-size: clamp(15px, 1.35vw, 18px); overflow-wrap: anywhere; }
+    .contact-arrow { margin-left: auto; color: var(--red); font-size: 20px; }
+    .social-label { color: #66665f; margin: 26px 0 12px; }
+    .social-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 12px 10px;
+      border: 1px solid rgba(23,23,19,.15);
+      border-radius: 6px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      transition: color .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .social-links a:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
     body:not([data-route="contact"]) .contact { display: none; }
 
     .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+    body.route-mode main .section.route-active { animation: pageEnter .55s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-links a { position: relative; }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -7px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+    .nav-links a:hover::after,
+    .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
 
     body.route-mode .hero { display: none; }
     body.route-mode main { min-height: calc(100vh - 78px); }
     body.route-mode main .section { display: none; }
     body.route-mode main .section.route-active { display: block; }
+    body[data-route="home"] main .section { display: none; }
     body.route-mode .nav { margin-bottom: 0; }
-    body.route-mode[data-route="contact"] .contact { min-height: 100vh; display: grid; align-items: center; }
-    body.route-mode[data-route="contact"] .nav { position: absolute; color: var(--paper); border-color: rgba(239,232,220,.18); }
+    body.route-mode[data-route="contact"] .shell { min-height: 0; }
+    body.route-mode[data-route="contact"] .shell main { display: none; }
+    body.route-mode[data-route="contact"] .nav { position: absolute; top: 0; left: 0; right: 0; color: var(--paper); border-color: rgba(239,232,220,.18); }
     body.route-mode[data-route="contact"] .brand-mark { border-color: var(--paper); }
     body.route-mode[data-route="contact"] .nav-links a:hover { color: #d6a58d; }
 
@@ -465,7 +642,7 @@
       .skills-layout { grid-template-columns: 1fr; }
       .education-grid { grid-template-columns: repeat(2, 1fr); }
       .bottom-grid { grid-template-columns: 1fr; }
-      .contact-inner { grid-template-columns: 1fr; gap: 55px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 46px; }
     }
     @media (max-width: 620px) {
       .nav, .hero, .section { width: calc(100% - 32px); }
@@ -490,11 +667,28 @@
       .letter { min-height: 390px; padding: 32px 24px; }
       .education-grid { grid-template-columns: 1fr; }
       .education-card { min-height: 160px; }
-      .contact { padding-top: 75px; padding-bottom: 75px; }
-      .contact h2 { font-size: 64px; line-height: .88; }
-      .contact-links { min-width: 0; }
+      .contact { padding: 115px 18px 48px; }
+      .contact-inner { gap: 34px; }
+      .contact h2 { margin-top: 22px; font-size: clamp(57px, 16vw, 76px); line-height: .9; }
+      .contact-intro { font-size: 14px; }
+      .contact-panel { padding: 22px 16px; }
+      .contact-detail { gap: 11px; padding: 13px 10px; }
+      .contact-icon { flex-basis: 38px; width: 38px; height: 38px; }
+      .contact-detail-copy strong { font-size: 15px; }
+      .social-links { grid-template-columns: 1fr; }
+      .social-links a { padding: 13px; }
     }
     @media (pointer: coarse) { .inkspot { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .intro { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -510,6 +704,7 @@
         <a href="/skills" data-route="/skills">Skills</a>
         <a href="/projects" data-route="/projects">Projects</a>
         <a href="/education" data-route="/education">Education</a>
+        <a href="/about" data-route="/about">About</a>
         <a href="/contact" data-route="/contact">Contact</a>
       </div>
     </nav>
@@ -605,7 +800,7 @@
         </div>
       </section>
 
-      <section class="section" data-page="more">
+      <section class="section" data-page="about">
         <div class="section-head reveal">
           <div class="section-number">04 / 04</div>
           <h2 class="section-title">More about me.</h2>
@@ -621,19 +816,36 @@
 
   <footer class="contact" id="contact">
     <div class="contact-inner">
-      <h2>Let's build<span>something.</span></h2>
-      <div class="contact-links">
-        <a href="mailto:sivatuburu@gmail.com">Email · sivatuburu@gmail.com</a>
-        <a href="tel:+916301151480">Call · +91 6301151480</a>
-        <a href="https://github.com/sivatuburu-bit" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/sivakumar-tuburu" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a href="https://www.naukri.com/mnjuser/homepage" target="_blank" rel="noreferrer">Naukri profile ↗</a>
+      <div class="contact-copy">
+        <p class="contact-eyebrow">Get in touch</p>
+        <h2>Let's build<span>something.</span></h2>
+        <p class="contact-intro">Have a project in mind or want to talk about an opportunity? Reach out directly - I would be happy to connect.</p>
+        <div class="contact-location"><span class="location-dot"></span> Andhra Pradesh, India</div>
+      </div>
+      <div class="contact-panel">
+        <p class="contact-panel-label">Direct contact</p>
+        <a class="contact-detail" href="mailto:sivatuburu@gmail.com">
+          <span class="contact-icon" aria-hidden="true">@</span>
+          <span class="contact-detail-copy"><small>Email me</small><strong>sivatuburu@gmail.com</strong></span>
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact-detail" href="tel:+916301151480">
+          <span class="contact-icon" aria-hidden="true">☎</span>
+          <span class="contact-detail-copy"><small>Call me</small><strong>+91 6301151480</strong></span>
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
+        <p class="social-label">Find me online</p>
+        <div class="social-links">
+          <a href="https://github.com/sivatuburu-bit" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/sivakumar-tuburu" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://www.naukri.com/mnjuser/homepage" target="_blank" rel="noreferrer">Naukri <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </div>
   </footer>
 
   <script>
-    const knownRoutes = ["/", "/skills", "/projects", "/education", "/contact"];
+    const knownRoutes = ["/", "/skills", "/projects", "/education", "/about", "/contact"];
 
     function renderRoute(url = window.location.pathname) {
       const pathname = url.replace(/\/+$/, "") || "/";
